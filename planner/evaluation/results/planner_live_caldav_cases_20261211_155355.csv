@@ -1,0 +1,4 @@
+case,passed,response_status,verification,response_time_sec,tokens
+nearest_slot,1,ok,completed,2.0577,319
+booking,1,ok,completed,2.1535,332
+error_no_free_slot,1,no_free_slot,completed,1.0693,86

@@ -1,0 +1,2 @@
+model,calendar,timestamp,total_cases,nearest_slot_rate,booking_success_rate,error_reporting_rate,overall_accuracy,avg_response_time_sec,total_tokens,stage,failure,cleanup
+GigaChat-2,Yandex CalDAV,20261211_155355,3,1,1,1,1.0,1.7602,737,completed,,deleted
