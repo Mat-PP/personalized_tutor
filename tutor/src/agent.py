@@ -1,9 +1,11 @@
 """Stateful tutor with deterministic tools and model-driven decisions."""
 from dataclasses import asdict
-from datetime import date
+from datetime import date, datetime, time, timedelta
 import json
+import re
 
 from contracts import RagAgent, RagError, Turn
+from contracts.planner import PlannerAgent
 from database.vocabulary import VocabularyEntry, VocabularyStore, VocabularyStoreError
 
 TUTOR_ROLE = (
@@ -18,10 +20,18 @@ CAPABILITIES = (
     "2. Дать предложение на русском для перевода на английский.\n"
     "3. Предложить тему для письменного рассуждения на английском."
 )
+CALENDAR_OFFER = "Запланировать следующее занятие в календаре?"
+CALENDAR_WINDOW = "Укажите интервал, в который вам удобно заниматься."
+CALENDAR_ERRORS = {
+    "calendar_not_linked": "Яндекс Календарь не подключён.",
+    "no_free_slot": "На ближайшие семь дней подходящего окна нет.",
+    "error": "Не удалось выполнить запрос к календарю.",
+}
 
 
 class Tutor:
-    def __init__(self, model, rag: RagAgent, store: VocabularyStore, daily_limit=5):
+    def __init__(self, model, rag: RagAgent, store: VocabularyStore, daily_limit=5,
+                 *, planner: PlannerAgent | None = None):
         if daily_limit < 1:
             raise ValueError("daily_limit must be positive")
         self.model, self.rag, self.store = model, rag, store
@@ -32,6 +42,8 @@ class Tutor:
         self.cards = ()
         self.pending = ()
         self.topics = ()
+        self.planner = planner
+        self.lesson_offer: tuple[datetime, int] | None = None
 
     def reply(self, message: str, *, daily_limit: int | None = None) -> Turn:
         if daily_limit is None:
@@ -74,8 +86,38 @@ class Tutor:
     def _refresh(self):
         return self._ask_rag("Refresh the vocabulary from my PKM.", "added_count", int)
 
+    def _ask_planner(self, message, *, booking=False, minimum=1):
+        try:
+            data = json.loads(self.planner.request(message))
+            status = data.get("status") if isinstance(data, dict) else None
+            if status != "ok":
+                if status not in ("calendar_not_linked", "no_free_slot"):
+                    status = "error"
+                return Turn(CALENDAR_ERRORS[status], "planner_error")
+            if booking:
+                return Turn("Занятие добавлено в Яндекс Календарь.", "schedule_lesson")
+            start = datetime.fromisoformat(data["start"])
+            end = datetime.fromisoformat(data["end"])
+            if start.tzinfo is None or end.tzinfo is None or end - start < timedelta(minutes=minimum):
+                raise ValueError("Invalid calendar slot")
+        except (KeyError, TypeError, ValueError, OSError, RuntimeError):
+            return Turn(CALENDAR_ERRORS["error"], "planner_error")
+        duration = min(30, (end - start) // timedelta(minutes=1))
+        end = end.astimezone(start.tzinfo)
+        self.lesson_offer = start, duration
+        return Turn(
+            f"Есть окно {start:%d.%m.%Y} с {start:%H:%M} до {end:%H:%M} (UTC{start:%z}). "
+            f"Длительность занятия — {duration} мин. Для записи напишите «Добавь на {start:%H:%M}».",
+            "find_free_slot",
+        )
+
     def _reply(self, message, daily_limit):
         selection = message.casefold().strip(" .!?")
+        if self.planner is not None and self.history and self.history[-1]["tutor"] == CALENDAR_OFFER:
+            if selection == "да":
+                return Turn(CALENDAR_WINDOW, "ask_calendar_window")
+            if selection == "нет":
+                return Turn("Хорошо, занятие не записано.", "chat")
         for index, topic in enumerate(self.topics, 1):
             if selection in (topic.casefold(), str(index)):
                 return self._exercise(topic)
@@ -84,8 +126,15 @@ class Tutor:
                 return self._save(self.pending, "accept")
             if selection != "да":
                 return Turn("Укажите слова или выражения, которые хотите добавить.", "chat")
+        calendar_instructions = (
+            "Для календаря верни action=find_free_slot, window_start, window_end (HH:MM), min_duration_minutes. "
+            "Если удобный интервал ещё не задан, верни action=ask_calendar_window. "
+            "При явном подтверждении предложенного времени верни action=schedule_lesson и start_time (HH:MM), если оно указано. "
+            "При завершении занятия верни action=offer_calendar, при отказе от окна — action=cancel_lesson. "
+        ) if self.planner is not None else ""
         result = self.model.ask(
             TUTOR_ROLE
+            + calendar_instructions
             + "Смотри прежде всего на message. Определи действие: "
             "cards (новые карточки), translation (практика перевода на английский), "
             "reasoning (письменное рассуждение), refresh (обновить базу из заметок), "
@@ -101,14 +150,58 @@ class Tutor:
             "Начинай новый режим только по явной просьбе. "
             "Например «дай тему для письменного рассуждения» — reasoning, «хочу поизучать слова» — cards, "
             "«обнови базу слов из моих заметок» — refresh, «дай задание на перевод» — translation. "
-            "Минимальный формат: {\"action\":\"reasoning\"}.",
+            + ("Верни одно действие в JSON; включи поля, нужные для выбранного действия."
+               if self.planner is not None else "Минимальный формат: {\"action\":\"reasoning\"}."),
             {"message": message, "mode": self.mode, "exercise": self.exercise,
              "topics": self.topics, "pending": [asdict(entry) for entry in self.pending],
+             **({"offered_lesson_start": self.lesson_offer[0].isoformat() if self.lesson_offer else None}
+                if self.planner is not None else {}),
              "history": self.history}, required="action",
         )
         action = result.get("action")
         if action == "capabilities":
-            return Turn(CAPABILITIES, "chat")
+            calendar_capability = "\n4. Помочь запланировать занятие в календаре."
+            return Turn(CAPABILITIES + (calendar_capability if self.planner is not None else ""), "chat")
+        if self.planner is not None:
+            if action == "offer_calendar":
+                self.lesson_offer = None
+                return Turn(CALENDAR_OFFER, action)
+            if action == "ask_calendar_window":
+                self.lesson_offer = None
+                return Turn(CALENDAR_WINDOW, action)
+            if action == "cancel_lesson":
+                self.lesson_offer = None
+                return Turn("Хорошо, занятие не записано.", "chat")
+            if action == "schedule_lesson":
+                if self.lesson_offer is None:
+                    return Turn("Сначала попросите найти окно для занятия.", "chat")
+                start, duration = self.lesson_offer
+                stated_times = re.findall(r"(?<!\d)(\d{1,2}):(\d{2})(?!\d)", message)
+                if (result.get("start_time") not in (None, start.strftime("%H:%M"))
+                        or any((int(hour), int(minute)) != (start.hour, start.minute)
+                               for hour, minute in stated_times)):
+                    return Turn(f"Для записи на предложенное время напишите «Добавь на {start:%H:%M}».", "chat")
+                self.lesson_offer = None
+                return self._ask_planner(
+                    f"Schedule an English lesson at {start.isoformat()} for {duration} minutes.", booking=True,
+                )
+            if action == "find_free_slot":
+                self.lesson_offer = None
+                try:
+                    start = time.fromisoformat(result["window_start"])
+                    end = time.fromisoformat(result["window_end"])
+                    minutes = result.get("min_duration_minutes")
+                    if minutes is None:
+                        minutes = 30
+                    if (type(minutes) is not int or minutes < 1 or start.tzinfo is not None
+                            or end.tzinfo is not None or start >= end):
+                        raise ValueError("Invalid search window")
+                except (KeyError, ValueError, TypeError):
+                    return Turn(CALENDAR_WINDOW, "chat")
+                return self._ask_planner(
+                    f"Find a free slot between {start:%H:%M} and {end:%H:%M} "
+                    f"for at least {minutes} minutes.", minimum=minutes,
+                )
         if action in {"translation", "reasoning"}:
             result = self._ask_rag("List up to 5 topics from my PKM.", "topics", list)
             topics = tuple(dict.fromkeys(result.get("topics", [])[:5]))
