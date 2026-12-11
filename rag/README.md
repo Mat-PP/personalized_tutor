@@ -8,9 +8,11 @@
 
 ## Локальная модель на CPU
 
-Скачайте `llama-server` из [CPU-релиза llama.cpp](https://github.com/ggml-org/llama.cpp/releases) и [GGUF Q8_0](https://huggingface.co/ai-babai/giga-embeddings-0826-480m-gguf/tree/main). Это сторонняя конверсия весов модели Сбера. Вес файла около 520 МБ. Ниже настройки, проверенные с CPU-сборкой b13146.
+Установите `llama-server` из [CPU-релиза llama.cpp](https://github.com/ggml-org/llama.cpp/releases) и добавьте его в `PATH`. Для сборки b13146 можно распаковать архив в `.local-model/llama-b13146`.
 
-Для запуска из корня проекта распакуйте сборку в `.local-model/llama-b13146` и положите веса в `.local-model`.
+При первом поиске, если сервер ещё не запущен, приложение скачивает недостающий [GGUF Q8_0](https://huggingface.co/ai-babai/giga-embeddings-0826-480m-gguf/blob/main/giga-embeddings-0826-480m-q8_0.gguf) (520 МБ) в `.local-model`, проверяет SHA-256 и запускает сервер. Если веса уже есть на диске, приложение использует их повторно. Если сервер уже работает, приложение подключается к нему.
+
+При необходимости сервер можно запустить вручную из корня проекта после скачивания весов:
 
 ```bash
 .local-model/llama-b13146/llama-server -m .local-model/giga-embeddings-0826-480m-q8_0.gguf \
