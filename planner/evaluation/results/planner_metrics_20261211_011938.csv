@@ -1,0 +1,2 @@
+model,timestamp,dataset,total_cases,nearest_slot_rate,booking_success_rate,error_reporting_rate,overall_accuracy,avg_response_time_sec,total_tokens
+StubDeterministicLLM,20261211_011938,planner_100_cases.json,100,1.0,1.0,1.0,1.0,0.0002,8500

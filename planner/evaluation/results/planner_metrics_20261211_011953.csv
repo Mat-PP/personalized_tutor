@@ -1,0 +1,2 @@
+model,timestamp,dataset,total_cases,nearest_slot_rate,booking_success_rate,error_reporting_rate,overall_accuracy,avg_response_time_sec,total_tokens
+GigaChat-2,20261211_011953,planner_100_cases.json,15,1.0,1.0,1.0,1.0,0.9585,2172

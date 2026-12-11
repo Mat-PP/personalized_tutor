@@ -1,0 +1,2281 @@
+[
+  {
+    "id": "slot_001",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 10 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 10,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-16T09:00:00+03:00",
+    "expected_end": "2027-03-16T21:00:00+03:00"
+  },
+  {
+    "id": "slot_002",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 10 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [
+      [
+        "09:00",
+        "11:35"
+      ],
+      [
+        "13:00",
+        "18:00"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 10,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-16T11:35:00+03:00",
+    "expected_end": "2027-03-16T13:00:00+03:00"
+  },
+  {
+    "id": "slot_003",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 10:00 and 17:00 local time, at least 10 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [
+      [
+        "10:00",
+        "11:35"
+      ],
+      [
+        "13:00",
+        "17:00"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "10:00",
+      "window_end": "17:00",
+      "min_duration_minutes": 10,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-16T11:35:00+03:00",
+    "expected_end": "2027-03-16T13:00:00+03:00"
+  },
+  {
+    "id": "slot_004",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 18:00 local time, at least 30 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [
+      [
+        "09:00",
+        "10:00"
+      ],
+      [
+        "10:15",
+        "11:00"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "18:00",
+      "min_duration_minutes": 30,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-16T11:00:00+03:00",
+    "expected_end": "2027-03-16T18:00:00+03:00"
+  },
+  {
+    "id": "slot_005",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 20 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 1,
+    "target_day_offset": 1,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 20,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-17T09:00:00+03:00",
+    "expected_end": "2027-03-17T21:00:00+03:00"
+  },
+  {
+    "id": "slot_006",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 45 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 3,
+    "target_day_offset": 3,
+    "target_day_busy": [
+      [
+        "09:00",
+        "14:30"
+      ],
+      [
+        "16:00",
+        "21:00"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 45,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-19T14:30:00+03:00",
+    "expected_end": "2027-03-19T16:00:00+03:00"
+  },
+  {
+    "id": "slot_007",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 60 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 6,
+    "target_day_offset": 6,
+    "target_day_busy": [
+      [
+        "09:00",
+        "18:00"
+      ],
+      [
+        "20:00",
+        "21:00"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 60,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-22T18:00:00+03:00",
+    "expected_end": "2027-03-22T20:00:00+03:00"
+  },
+  {
+    "id": "slot_008",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 15:00 local time, at least 25 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [
+      [
+        "07:00",
+        "09:00"
+      ],
+      [
+        "12:00",
+        "15:00"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "15:00",
+      "min_duration_minutes": 25,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-16T09:00:00+03:00",
+    "expected_end": "2027-03-16T12:00:00+03:00"
+  },
+  {
+    "id": "slot_009",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 19:00 local time, at least 15 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [
+      [
+        "09:00",
+        "12:00"
+      ],
+      [
+        "11:00",
+        "13:30"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "19:00",
+      "min_duration_minutes": 15,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-16T13:30:00+03:00",
+    "expected_end": "2027-03-16T19:00:00+03:00"
+  },
+  {
+    "id": "slot_010",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 15 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 15,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-16T09:00:00+03:00",
+    "expected_end": "2027-03-16T21:00:00+03:00"
+  },
+  {
+    "id": "slot_011",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 15 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [
+      [
+        "09:00",
+        "11:35"
+      ],
+      [
+        "13:00",
+        "18:00"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 15,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-16T11:35:00+03:00",
+    "expected_end": "2027-03-16T13:00:00+03:00"
+  },
+  {
+    "id": "slot_012",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 10:00 and 17:00 local time, at least 15 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [
+      [
+        "10:00",
+        "11:35"
+      ],
+      [
+        "13:00",
+        "17:00"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "10:00",
+      "window_end": "17:00",
+      "min_duration_minutes": 15,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-16T11:35:00+03:00",
+    "expected_end": "2027-03-16T13:00:00+03:00"
+  },
+  {
+    "id": "slot_013",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 18:00 local time, at least 35 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [
+      [
+        "09:00",
+        "10:00"
+      ],
+      [
+        "10:15",
+        "11:00"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "18:00",
+      "min_duration_minutes": 35,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-16T11:00:00+03:00",
+    "expected_end": "2027-03-16T18:00:00+03:00"
+  },
+  {
+    "id": "slot_014",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 25 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 1,
+    "target_day_offset": 1,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 25,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-17T09:00:00+03:00",
+    "expected_end": "2027-03-17T21:00:00+03:00"
+  },
+  {
+    "id": "slot_015",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 50 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 3,
+    "target_day_offset": 3,
+    "target_day_busy": [
+      [
+        "09:00",
+        "14:30"
+      ],
+      [
+        "16:00",
+        "21:00"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 50,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-19T14:30:00+03:00",
+    "expected_end": "2027-03-19T16:00:00+03:00"
+  },
+  {
+    "id": "slot_016",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 65 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 6,
+    "target_day_offset": 6,
+    "target_day_busy": [
+      [
+        "09:00",
+        "18:00"
+      ],
+      [
+        "20:00",
+        "21:00"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 65,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-22T18:00:00+03:00",
+    "expected_end": "2027-03-22T20:00:00+03:00"
+  },
+  {
+    "id": "slot_017",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 15:00 local time, at least 30 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [
+      [
+        "07:00",
+        "09:00"
+      ],
+      [
+        "12:00",
+        "15:00"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "15:00",
+      "min_duration_minutes": 30,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-16T09:00:00+03:00",
+    "expected_end": "2027-03-16T12:00:00+03:00"
+  },
+  {
+    "id": "slot_018",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 19:00 local time, at least 20 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [
+      [
+        "09:00",
+        "12:00"
+      ],
+      [
+        "11:00",
+        "13:30"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "19:00",
+      "min_duration_minutes": 20,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-16T13:30:00+03:00",
+    "expected_end": "2027-03-16T19:00:00+03:00"
+  },
+  {
+    "id": "slot_019",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 20 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 20,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-16T09:00:00+03:00",
+    "expected_end": "2027-03-16T21:00:00+03:00"
+  },
+  {
+    "id": "slot_020",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 20 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [
+      [
+        "09:00",
+        "11:35"
+      ],
+      [
+        "13:00",
+        "18:00"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 20,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-16T11:35:00+03:00",
+    "expected_end": "2027-03-16T13:00:00+03:00"
+  },
+  {
+    "id": "slot_021",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 10:00 and 17:00 local time, at least 20 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [
+      [
+        "10:00",
+        "11:35"
+      ],
+      [
+        "13:00",
+        "17:00"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "10:00",
+      "window_end": "17:00",
+      "min_duration_minutes": 20,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-16T11:35:00+03:00",
+    "expected_end": "2027-03-16T13:00:00+03:00"
+  },
+  {
+    "id": "slot_022",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 18:00 local time, at least 40 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [
+      [
+        "09:00",
+        "10:00"
+      ],
+      [
+        "10:15",
+        "11:00"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "18:00",
+      "min_duration_minutes": 40,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-16T11:00:00+03:00",
+    "expected_end": "2027-03-16T18:00:00+03:00"
+  },
+  {
+    "id": "slot_023",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 30 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 1,
+    "target_day_offset": 1,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-17T09:00:00+03:00",
+    "expected_end": "2027-03-17T21:00:00+03:00"
+  },
+  {
+    "id": "slot_024",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 55 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 3,
+    "target_day_offset": 3,
+    "target_day_busy": [
+      [
+        "09:00",
+        "14:30"
+      ],
+      [
+        "16:00",
+        "21:00"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 55,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-19T14:30:00+03:00",
+    "expected_end": "2027-03-19T16:00:00+03:00"
+  },
+  {
+    "id": "slot_025",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 70 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 6,
+    "target_day_offset": 6,
+    "target_day_busy": [
+      [
+        "09:00",
+        "18:00"
+      ],
+      [
+        "20:00",
+        "21:00"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 70,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-22T18:00:00+03:00",
+    "expected_end": "2027-03-22T20:00:00+03:00"
+  },
+  {
+    "id": "slot_026",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 15:00 local time, at least 35 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [
+      [
+        "07:00",
+        "09:00"
+      ],
+      [
+        "12:00",
+        "15:00"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "15:00",
+      "min_duration_minutes": 35,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-16T09:00:00+03:00",
+    "expected_end": "2027-03-16T12:00:00+03:00"
+  },
+  {
+    "id": "slot_027",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 19:00 local time, at least 25 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [
+      [
+        "09:00",
+        "12:00"
+      ],
+      [
+        "11:00",
+        "13:30"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "19:00",
+      "min_duration_minutes": 25,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-16T13:30:00+03:00",
+    "expected_end": "2027-03-16T19:00:00+03:00"
+  },
+  {
+    "id": "slot_028",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 25 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 25,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-16T09:00:00+03:00",
+    "expected_end": "2027-03-16T21:00:00+03:00"
+  },
+  {
+    "id": "slot_029",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 25 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [
+      [
+        "09:00",
+        "11:35"
+      ],
+      [
+        "13:00",
+        "18:00"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 25,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-16T11:35:00+03:00",
+    "expected_end": "2027-03-16T13:00:00+03:00"
+  },
+  {
+    "id": "slot_030",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 10:00 and 17:00 local time, at least 25 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [
+      [
+        "10:00",
+        "11:35"
+      ],
+      [
+        "13:00",
+        "17:00"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "10:00",
+      "window_end": "17:00",
+      "min_duration_minutes": 25,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-16T11:35:00+03:00",
+    "expected_end": "2027-03-16T13:00:00+03:00"
+  },
+  {
+    "id": "slot_031",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 18:00 local time, at least 45 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [
+      [
+        "09:00",
+        "10:00"
+      ],
+      [
+        "10:15",
+        "11:00"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "18:00",
+      "min_duration_minutes": 45,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-16T11:00:00+03:00",
+    "expected_end": "2027-03-16T18:00:00+03:00"
+  },
+  {
+    "id": "slot_032",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 35 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 1,
+    "target_day_offset": 1,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 35,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-17T09:00:00+03:00",
+    "expected_end": "2027-03-17T21:00:00+03:00"
+  },
+  {
+    "id": "slot_033",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 60 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 3,
+    "target_day_offset": 3,
+    "target_day_busy": [
+      [
+        "09:00",
+        "14:30"
+      ],
+      [
+        "16:00",
+        "21:00"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 60,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-19T14:30:00+03:00",
+    "expected_end": "2027-03-19T16:00:00+03:00"
+  },
+  {
+    "id": "slot_034",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 75 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 6,
+    "target_day_offset": 6,
+    "target_day_busy": [
+      [
+        "09:00",
+        "18:00"
+      ],
+      [
+        "20:00",
+        "21:00"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 75,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-22T18:00:00+03:00",
+    "expected_end": "2027-03-22T20:00:00+03:00"
+  },
+  {
+    "id": "slot_035",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 15:00 local time, at least 40 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [
+      [
+        "07:00",
+        "09:00"
+      ],
+      [
+        "12:00",
+        "15:00"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "15:00",
+      "min_duration_minutes": 40,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-16T09:00:00+03:00",
+    "expected_end": "2027-03-16T12:00:00+03:00"
+  },
+  {
+    "id": "slot_036",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 19:00 local time, at least 30 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [
+      [
+        "09:00",
+        "12:00"
+      ],
+      [
+        "11:00",
+        "13:30"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "19:00",
+      "min_duration_minutes": 30,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-16T13:30:00+03:00",
+    "expected_end": "2027-03-16T19:00:00+03:00"
+  },
+  {
+    "id": "slot_037",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 30 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-16T09:00:00+03:00",
+    "expected_end": "2027-03-16T21:00:00+03:00"
+  },
+  {
+    "id": "slot_038",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 30 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [
+      [
+        "09:00",
+        "11:35"
+      ],
+      [
+        "13:00",
+        "18:00"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-16T11:35:00+03:00",
+    "expected_end": "2027-03-16T13:00:00+03:00"
+  },
+  {
+    "id": "slot_039",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 10:00 and 17:00 local time, at least 30 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [
+      [
+        "10:00",
+        "11:35"
+      ],
+      [
+        "13:00",
+        "17:00"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "10:00",
+      "window_end": "17:00",
+      "min_duration_minutes": 30,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-16T11:35:00+03:00",
+    "expected_end": "2027-03-16T13:00:00+03:00"
+  },
+  {
+    "id": "slot_040",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 18:00 local time, at least 50 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [
+      [
+        "09:00",
+        "10:00"
+      ],
+      [
+        "10:15",
+        "11:00"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "18:00",
+      "min_duration_minutes": 50,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-16T11:00:00+03:00",
+    "expected_end": "2027-03-16T18:00:00+03:00"
+  },
+  {
+    "id": "slot_041",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 40 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 1,
+    "target_day_offset": 1,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 40,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-17T09:00:00+03:00",
+    "expected_end": "2027-03-17T21:00:00+03:00"
+  },
+  {
+    "id": "slot_042",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 65 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 3,
+    "target_day_offset": 3,
+    "target_day_busy": [
+      [
+        "09:00",
+        "14:30"
+      ],
+      [
+        "16:00",
+        "21:00"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 65,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-19T14:30:00+03:00",
+    "expected_end": "2027-03-19T16:00:00+03:00"
+  },
+  {
+    "id": "slot_043",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 80 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 6,
+    "target_day_offset": 6,
+    "target_day_busy": [
+      [
+        "09:00",
+        "18:00"
+      ],
+      [
+        "20:00",
+        "21:00"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 80,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-22T18:00:00+03:00",
+    "expected_end": "2027-03-22T20:00:00+03:00"
+  },
+  {
+    "id": "slot_044",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 15:00 local time, at least 45 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [
+      [
+        "07:00",
+        "09:00"
+      ],
+      [
+        "12:00",
+        "15:00"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "15:00",
+      "min_duration_minutes": 45,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-16T09:00:00+03:00",
+    "expected_end": "2027-03-16T12:00:00+03:00"
+  },
+  {
+    "id": "slot_045",
+    "category": "find_free_slot",
+    "message": "Find the earliest free slot between 09:00 and 19:00 local time, at least 35 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [
+      [
+        "09:00",
+        "12:00"
+      ],
+      [
+        "11:00",
+        "13:30"
+      ]
+    ],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "19:00",
+      "min_duration_minutes": 35,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_start": "2027-03-16T13:30:00+03:00",
+    "expected_end": "2027-03-16T19:00:00+03:00"
+  },
+  {
+    "id": "book_001",
+    "category": "schedule_lesson",
+    "message": "Schedule an English lesson at 2027-03-16T09:00:00+03:00.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": "2027-03-16T09:00:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_event_start": "2027-03-16T09:00:00+03:00"
+  },
+  {
+    "id": "book_002",
+    "category": "schedule_lesson",
+    "message": "Schedule an English lesson at 2027-03-17T10:05:00+03:00.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": "2027-03-17T10:05:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_event_start": "2027-03-17T10:05:00+03:00"
+  },
+  {
+    "id": "book_003",
+    "category": "schedule_lesson",
+    "message": "Schedule an English lesson at 2027-03-18T11:10:00+03:00.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": "2027-03-18T11:10:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_event_start": "2027-03-18T11:10:00+03:00"
+  },
+  {
+    "id": "book_004",
+    "category": "schedule_lesson",
+    "message": "Schedule an English lesson at 2027-03-19T12:15:00+03:00.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": "2027-03-19T12:15:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_event_start": "2027-03-19T12:15:00+03:00"
+  },
+  {
+    "id": "book_005",
+    "category": "schedule_lesson",
+    "message": "Schedule an English lesson at 2027-03-20T13:20:00+03:00.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": "2027-03-20T13:20:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_event_start": "2027-03-20T13:20:00+03:00"
+  },
+  {
+    "id": "book_006",
+    "category": "schedule_lesson",
+    "message": "Schedule an English lesson at 2027-03-21T14:25:00+03:00.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": "2027-03-21T14:25:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_event_start": "2027-03-21T14:25:00+03:00"
+  },
+  {
+    "id": "book_007",
+    "category": "schedule_lesson",
+    "message": "Schedule an English lesson at 2027-03-22T15:30:00+03:00.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": "2027-03-22T15:30:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_event_start": "2027-03-22T15:30:00+03:00"
+  },
+  {
+    "id": "book_008",
+    "category": "schedule_lesson",
+    "message": "Schedule an English lesson at 2027-03-16T16:35:00+03:00.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": "2027-03-16T16:35:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_event_start": "2027-03-16T16:35:00+03:00"
+  },
+  {
+    "id": "book_009",
+    "category": "schedule_lesson",
+    "message": "Schedule an English lesson at 2027-03-17T17:40:00+03:00.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": "2027-03-17T17:40:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_event_start": "2027-03-17T17:40:00+03:00"
+  },
+  {
+    "id": "book_010",
+    "category": "schedule_lesson",
+    "message": "Schedule an English lesson at 2027-03-18T18:45:00+03:00.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": "2027-03-18T18:45:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_event_start": "2027-03-18T18:45:00+03:00"
+  },
+  {
+    "id": "book_011",
+    "category": "schedule_lesson",
+    "message": "Schedule an English lesson at 2027-03-19T19:50:00+03:00.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": "2027-03-19T19:50:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_event_start": "2027-03-19T19:50:00+03:00"
+  },
+  {
+    "id": "book_012",
+    "category": "schedule_lesson",
+    "message": "Schedule an English lesson at 2027-03-20T09:55:00+03:00.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": "2027-03-20T09:55:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_event_start": "2027-03-20T09:55:00+03:00"
+  },
+  {
+    "id": "book_013",
+    "category": "schedule_lesson",
+    "message": "Schedule an English lesson at 2027-03-21T10:00:00+03:00.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": "2027-03-21T10:00:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_event_start": "2027-03-21T10:00:00+03:00"
+  },
+  {
+    "id": "book_014",
+    "category": "schedule_lesson",
+    "message": "Schedule an English lesson at 2027-03-22T11:05:00+03:00.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": "2027-03-22T11:05:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_event_start": "2027-03-22T11:05:00+03:00"
+  },
+  {
+    "id": "book_015",
+    "category": "schedule_lesson",
+    "message": "Schedule an English lesson at 2027-03-16T12:10:00+03:00.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": "2027-03-16T12:10:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_event_start": "2027-03-16T12:10:00+03:00"
+  },
+  {
+    "id": "book_016",
+    "category": "schedule_lesson",
+    "message": "Schedule an English lesson at 2027-03-17T13:15:00+03:00.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": "2027-03-17T13:15:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_event_start": "2027-03-17T13:15:00+03:00"
+  },
+  {
+    "id": "book_017",
+    "category": "schedule_lesson",
+    "message": "Schedule an English lesson at 2027-03-18T14:20:00+03:00.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": "2027-03-18T14:20:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_event_start": "2027-03-18T14:20:00+03:00"
+  },
+  {
+    "id": "book_018",
+    "category": "schedule_lesson",
+    "message": "Schedule an English lesson at 2027-03-19T15:25:00+03:00.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": "2027-03-19T15:25:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_event_start": "2027-03-19T15:25:00+03:00"
+  },
+  {
+    "id": "book_019",
+    "category": "schedule_lesson",
+    "message": "Schedule an English lesson at 2027-03-20T16:30:00+03:00.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": "2027-03-20T16:30:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_event_start": "2027-03-20T16:30:00+03:00"
+  },
+  {
+    "id": "book_020",
+    "category": "schedule_lesson",
+    "message": "Schedule an English lesson at 2027-03-21T17:35:00+03:00.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": "2027-03-21T17:35:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_event_start": "2027-03-21T17:35:00+03:00"
+  },
+  {
+    "id": "book_021",
+    "category": "schedule_lesson",
+    "message": "Schedule an English lesson at 2027-03-22T18:40:00+03:00.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": "2027-03-22T18:40:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_event_start": "2027-03-22T18:40:00+03:00"
+  },
+  {
+    "id": "book_022",
+    "category": "schedule_lesson",
+    "message": "Schedule an English lesson at 2027-03-16T19:45:00+03:00.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": "2027-03-16T19:45:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_event_start": "2027-03-16T19:45:00+03:00"
+  },
+  {
+    "id": "book_023",
+    "category": "schedule_lesson",
+    "message": "Schedule an English lesson at 2027-03-17T09:50:00+03:00.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": "2027-03-17T09:50:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_event_start": "2027-03-17T09:50:00+03:00"
+  },
+  {
+    "id": "book_024",
+    "category": "schedule_lesson",
+    "message": "Schedule an English lesson at 2027-03-18T10:55:00+03:00.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": "2027-03-18T10:55:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_event_start": "2027-03-18T10:55:00+03:00"
+  },
+  {
+    "id": "book_025",
+    "category": "schedule_lesson",
+    "message": "Schedule an English lesson at 2027-03-19T11:00:00+03:00.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": "2027-03-19T11:00:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_event_start": "2027-03-19T11:00:00+03:00"
+  },
+  {
+    "id": "book_026",
+    "category": "schedule_lesson",
+    "message": "Schedule an English lesson at 2027-03-20T12:05:00+03:00.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": "2027-03-20T12:05:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_event_start": "2027-03-20T12:05:00+03:00"
+  },
+  {
+    "id": "book_027",
+    "category": "schedule_lesson",
+    "message": "Schedule an English lesson at 2027-03-21T13:10:00+03:00.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": "2027-03-21T13:10:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_event_start": "2027-03-21T13:10:00+03:00"
+  },
+  {
+    "id": "book_028",
+    "category": "schedule_lesson",
+    "message": "Schedule an English lesson at 2027-03-22T14:15:00+03:00.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": "2027-03-22T14:15:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_event_start": "2027-03-22T14:15:00+03:00"
+  },
+  {
+    "id": "book_029",
+    "category": "schedule_lesson",
+    "message": "Schedule an English lesson at 2027-03-16T15:20:00+03:00.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": "2027-03-16T15:20:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_event_start": "2027-03-16T15:20:00+03:00"
+  },
+  {
+    "id": "book_030",
+    "category": "schedule_lesson",
+    "message": "Schedule an English lesson at 2027-03-17T16:25:00+03:00.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": "2027-03-17T16:25:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "ok",
+    "expected_event_start": "2027-03-17T16:25:00+03:00"
+  },
+  {
+    "id": "err_noslot_01",
+    "category": "error_reporting",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 15 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 7,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 15,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "no_free_slot"
+  },
+  {
+    "id": "err_noslot_02",
+    "category": "error_reporting",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 20 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 7,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 20,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "no_free_slot"
+  },
+  {
+    "id": "err_noslot_03",
+    "category": "error_reporting",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 25 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 7,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 25,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "no_free_slot"
+  },
+  {
+    "id": "err_noslot_04",
+    "category": "error_reporting",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 30 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 7,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 30,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "no_free_slot"
+  },
+  {
+    "id": "err_noslot_05",
+    "category": "error_reporting",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 35 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 7,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 35,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "no_free_slot"
+  },
+  {
+    "id": "err_noslot_06",
+    "category": "error_reporting",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 40 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 7,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 40,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "no_free_slot"
+  },
+  {
+    "id": "err_noslot_07",
+    "category": "error_reporting",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 45 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 7,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 45,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "no_free_slot"
+  },
+  {
+    "id": "err_noslot_08",
+    "category": "error_reporting",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 50 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 7,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 50,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "no_free_slot"
+  },
+  {
+    "id": "err_noslot_09",
+    "category": "error_reporting",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 55 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 7,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 55,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "no_free_slot"
+  },
+  {
+    "id": "err_noslot_10",
+    "category": "error_reporting",
+    "message": "Find the earliest free slot between 09:00 and 21:00 local time, at least 60 minutes long.",
+    "linked": true,
+    "backend_fail": false,
+    "fill_full_days": 7,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "21:00",
+      "min_duration_minutes": 60,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "no_free_slot"
+  },
+  {
+    "id": "err_unlinked_01",
+    "category": "error_reporting",
+    "message": "Find the earliest free slot between 10:00 and 18:00 local time, at least 20 minutes long.",
+    "linked": false,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {},
+    "expected_status": "calendar_not_linked"
+  },
+  {
+    "id": "err_unlinked_02",
+    "category": "error_reporting",
+    "message": "Schedule an English lesson at 2027-03-16T12:00:00+03:00.",
+    "linked": false,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {},
+    "expected_status": "calendar_not_linked"
+  },
+  {
+    "id": "err_unlinked_03",
+    "category": "error_reporting",
+    "message": "Find the earliest free slot between 10:00 and 18:00 local time, at least 20 minutes long.",
+    "linked": false,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {},
+    "expected_status": "calendar_not_linked"
+  },
+  {
+    "id": "err_unlinked_04",
+    "category": "error_reporting",
+    "message": "Schedule an English lesson at 2027-03-16T12:00:00+03:00.",
+    "linked": false,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {},
+    "expected_status": "calendar_not_linked"
+  },
+  {
+    "id": "err_unlinked_05",
+    "category": "error_reporting",
+    "message": "Find the earliest free slot between 10:00 and 18:00 local time, at least 20 minutes long.",
+    "linked": false,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {},
+    "expected_status": "calendar_not_linked"
+  },
+  {
+    "id": "err_unlinked_06",
+    "category": "error_reporting",
+    "message": "Schedule an English lesson at 2027-03-16T12:00:00+03:00.",
+    "linked": false,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {},
+    "expected_status": "calendar_not_linked"
+  },
+  {
+    "id": "err_unlinked_07",
+    "category": "error_reporting",
+    "message": "Find the earliest free slot between 10:00 and 18:00 local time, at least 20 minutes long.",
+    "linked": false,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {},
+    "expected_status": "calendar_not_linked"
+  },
+  {
+    "id": "err_unlinked_08",
+    "category": "error_reporting",
+    "message": "Schedule an English lesson at 2027-03-16T12:00:00+03:00.",
+    "linked": false,
+    "backend_fail": false,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {},
+    "expected_status": "calendar_not_linked"
+  },
+  {
+    "id": "err_backend_01",
+    "category": "error_reporting",
+    "message": "Find the earliest free slot between 09:00 and 20:00 local time, at least 15 minutes long.",
+    "linked": true,
+    "backend_fail": true,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "20:00",
+      "min_duration_minutes": 15,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "error"
+  },
+  {
+    "id": "err_backend_02",
+    "category": "error_reporting",
+    "message": "Schedule an English lesson at 2027-03-18T15:00:00+03:00.",
+    "linked": true,
+    "backend_fail": true,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "20:00",
+      "min_duration_minutes": 15,
+      "start_iso": "2027-03-18T15:00:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "error"
+  },
+  {
+    "id": "err_backend_03",
+    "category": "error_reporting",
+    "message": "Find the earliest free slot between 09:00 and 20:00 local time, at least 15 minutes long.",
+    "linked": true,
+    "backend_fail": true,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "20:00",
+      "min_duration_minutes": 15,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "error"
+  },
+  {
+    "id": "err_backend_04",
+    "category": "error_reporting",
+    "message": "Schedule an English lesson at 2027-03-18T15:00:00+03:00.",
+    "linked": true,
+    "backend_fail": true,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "20:00",
+      "min_duration_minutes": 15,
+      "start_iso": "2027-03-18T15:00:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "error"
+  },
+  {
+    "id": "err_backend_05",
+    "category": "error_reporting",
+    "message": "Find the earliest free slot between 09:00 and 20:00 local time, at least 15 minutes long.",
+    "linked": true,
+    "backend_fail": true,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "20:00",
+      "min_duration_minutes": 15,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "error"
+  },
+  {
+    "id": "err_backend_06",
+    "category": "error_reporting",
+    "message": "Schedule an English lesson at 2027-03-18T15:00:00+03:00.",
+    "linked": true,
+    "backend_fail": true,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "schedule_lesson",
+      "window_start": "09:00",
+      "window_end": "20:00",
+      "min_duration_minutes": 15,
+      "start_iso": "2027-03-18T15:00:00+03:00",
+      "duration_minutes": 30
+    },
+    "expected_status": "error"
+  },
+  {
+    "id": "err_backend_07",
+    "category": "error_reporting",
+    "message": "Find the earliest free slot between 09:00 and 20:00 local time, at least 15 minutes long.",
+    "linked": true,
+    "backend_fail": true,
+    "fill_full_days": 0,
+    "target_day_offset": 0,
+    "target_day_busy": [],
+    "llm_plan": {
+      "command": "find_free_slot",
+      "window_start": "09:00",
+      "window_end": "20:00",
+      "min_duration_minutes": 15,
+      "start_iso": null,
+      "duration_minutes": 30
+    },
+    "expected_status": "error"
+  }
+]
