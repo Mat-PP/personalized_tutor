@@ -31,7 +31,7 @@ def test_app_reads_selected_pkm_and_shares_vocabulary(tmp_path, monkeypatch):
 
     def embed(self, texts):
         embedded.extend(texts)
-        return [(1.0,)] * len(texts)
+        return [(0.0, 1.0) if "гитаре" in text else (1.0, 0.0) for text in texts]
 
     monkeypatch.setattr(LocalEmbeddings, "embed", embed)
     monkeypatch.setattr(
@@ -53,14 +53,14 @@ def test_app_reads_selected_pkm_and_shares_vocabulary(tmp_path, monkeypatch):
     app.chat_input[0].set_value("translation").run()
     assert "Комнатные растения" in app.markdown[-1].value
     assert "Музыка" in app.markdown[-1].value
-    app.chat_input[0].set_value("1").run()
+    app.chat_input[0].set_value("Комнатные растения").run()
     assert "Фикус растёт на подоконнике." in app.markdown[-1].value
     assert str(note) in app.markdown[-1].value
     assert "Фикус растёт на подоконнике." in embedded
     embedded.clear()
     app = AppTest.from_file(app_path).run()
     app.chat_input[0].set_value("translation").run()
-    app.chat_input[0].set_value("1").run()
+    app.chat_input[0].set_value("Комнатные растения").run()
     assert str(note) in app.markdown[-1].value
     assert len(embedded) == 1 and "Query:" in embedded[0]
     app.chat_input[0].set_value("refresh").run()

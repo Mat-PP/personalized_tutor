@@ -6,6 +6,7 @@ from contracts.rag import RagError, SentenceMatch
 from database import SQLiteVocabularyStore
 
 from rag.src.agent import RAGAgent
+from rag.src.embeddings import SearchHit
 
 
 class FakeLLM:
@@ -45,7 +46,7 @@ def test_list_topics_and_find_sentence(tmp_path):
     agent = RAGAgent(store=store, llm_client=FakeLLM([]), directories=[notes], embeddings=embeddings)
 
     topics = agent.list_topics(limit=5)
-    assert topics == ("Программирование", "Нейробиология")
+    assert set(topics) == {"Программирование", "Нейробиология"}
 
     match = agent.find_sentence("разработка ПО")
     assert isinstance(match, SentenceMatch)
@@ -62,6 +63,21 @@ def test_list_topics_and_find_sentence(tmp_path):
         agent.list_topics(limit=0)
     with pytest.raises(ValueError):
         agent.find_sentence("   ")
+
+
+def test_random_selection_uses_all_topics_and_relevant_sentences(tmp_path, monkeypatch):
+    (tmp_path / "notes.md").write_text("# Алгоритмы\n# Базы данных\n# Тесты\n# Тесты\n", encoding="utf-8")
+    agent = RAGAgent(SQLiteVocabularyStore(tmp_path / "vocab.sqlite"), directories=[tmp_path])
+    monkeypatch.setattr("rag.src.agent.random.sample", lambda topics, count: topics[-count:])
+    assert agent.list_topics(limit=2) == ("Базы данных", "Тесты")
+
+    hits = [
+        SearchHit(SentenceMatch(text=f"Предложение {i}", source_path="notes.md"), 0.9 - 0.1 * i)
+        for i in range(9)
+    ]
+    monkeypatch.setattr(agent, "search_sentences", lambda topic: hits)
+    monkeypatch.setattr("rag.src.agent.random.choice", lambda candidates: candidates[-1])
+    assert agent.find_sentence("Алгоритмы") == hits[6].match
 
 
 def test_refresh_vocabulary_scans_all_files_and_skips_duplicates(tmp_path):
