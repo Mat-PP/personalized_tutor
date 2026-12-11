@@ -11,6 +11,7 @@ import streamlit as st
 from app.settings import load_pkm_paths, save_pkm_paths
 from contracts import TutorAgent
 from database.sqlite_vocabulary import SQLiteVocabularyStore
+from planner.src.agent import PlannerAgent
 from rag.src.agent import RAGAgent
 from tutor.src.agent import Tutor
 from tutor.src.gigachat import GigaChat
@@ -37,6 +38,8 @@ if "store" not in state:
     state.store = SQLiteVocabularyStore(ROOT / "database" / "vocabulary.sqlite")
 if "rag" not in state:
     state.rag = RAGAgent(state.store)
+if "planner" not in state:
+    state.planner = PlannerAgent(repo_root=ROOT)
 limit = st.sidebar.number_input("Карточек в день", min_value=1, max_value=30, value=5)
 if "pkm_paths" not in state:
     try:
@@ -65,7 +68,9 @@ if len(valid_paths) != len(entered_paths):
     st.sidebar.error("RAG использует только доступные папки с абсолютными путями.")
 state.rag.directories = valid_paths
 if st.sidebar.button("Новый чат") or not state.chats:
-    state.chats[state.next_chat] = (Tutor(GigaChat(), state.rag, state.store, limit), [])
+    state.chats[state.next_chat] = (
+        Tutor(GigaChat(), state.rag, state.store, limit, planner=state.planner), [],
+    )
     state.chat = state.next_chat
     state.next_chat += 1
 chat_id = st.sidebar.selectbox("Чат", list(state.chats), format_func=lambda i: f"Чат {i}", key="chat")
@@ -77,7 +82,7 @@ agent: TutorAgent
 agent, messages = state.chats[chat_id]
 for role, text in messages:
     st.chat_message(role).markdown(text)
-if message := st.chat_input("Карточки, перевод или рассуждение?"):
+if message := st.chat_input("Карточки, перевод, рассуждение или календарь?"):
     st.chat_message("user").markdown(message)
     try:
         with st.spinner("Тьютор отвечает…"):

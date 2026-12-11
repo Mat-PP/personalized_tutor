@@ -1,0 +1,4 @@
+started_at_utc,model,dataset,metric,correct,total,accuracy
+2026-12-11T11:32:21.197396+00:00,GigaChat-2-Pro,planner_dialogues.jsonl,search,216,216,1.0
+2026-12-11T11:32:21.197396+00:00,GigaChat-2-Pro,planner_dialogues.jsonl,booking,108,108,1.0
+2026-12-11T11:32:21.197396+00:00,GigaChat-2-Pro,planner_dialogues.jsonl,errors,130,130,1.0

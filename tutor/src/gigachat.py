@@ -15,8 +15,12 @@ from dotenv import dotenv_values, set_key
 ROOT = Path(__file__).resolve().parents[2]
 
 
+class GigaChatFormatError(ValueError):
+    """The API responded but did not return the requested JSON."""
+
+
 class GigaChat:
-    model = "GigaChat-2"
+    model = "GigaChat-2-Pro"
 
     def __init__(self, root=ROOT):
         self.env_path = root / ".env"
@@ -70,7 +74,7 @@ class GigaChat:
                 if isinstance(result, dict) and (required is None or result.get(required)):
                     return result
             # Retry once if the model ignored the requested output format.
-        raise ValueError("GigaChat не вернул JSON-объект.")
+        raise GigaChatFormatError("GigaChat не вернул JSON-объект.")
 
     def _generate(self, body):
         for attempt in range(2):
