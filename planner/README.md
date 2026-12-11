@@ -27,7 +27,7 @@
 
 ```env
 GIGACHAT_AUTH_KEY=ваш_base64_ключ_gigachat
-YANDEX_CALDAV_URL=[https://caldav.yandex.ru](https://caldav.yandex.ru)
+YANDEX_CALDAV_URL=https://caldav.yandex.ru
 YANDEX_USER=ваш_логин@yandex.ru
 YANDEX_APP_PASSWORD=скопированный_пароль_приложения
 ```
@@ -54,4 +54,11 @@ PYTHONPATH=. python planner/evaluation/evaluate_planner.py
 
 # 4. Оценка метрик с обращением к реальному API GigaChat-2
 PYTHONPATH=. python planner/evaluation/evaluate_planner.py --live --limit 15
+
+# 5. Интеграционный прогон с реальными GigaChat-2 и Яндекс Календарём
+PYTHONPATH=. python -m planner.evaluation.evaluate_live_planner
 ```
+
+Для интеграционного прогона нужны пакеты `caldav`, `icalendar`, `python-dotenv` и `requests`, а также доступ к обоим API. Скрипт создаёт временный календарь Яндекса, добавляет тестовые занятые интервалы и выполняет 90 запросов. По 30 запросов проверяют ближайшее окно, запись занятия и возврат `no_free_slot`. Запись подтверждается повторным чтением событий через CalDAV. После прогона скрипт удаляет временный календарь.
+
+В `planner/evaluation/results/` сохраняются сводка метрик `planner_live_caldav_metrics_*.csv` и построчные результаты `planner_live_caldav_cases_*.csv`. Среднее время ответа учитывает вызов планировщика, а полное время прогона также включает подготовку, контрольное чтение и очистку. При сбое до завершения прогона сводка указывает этап остановки. Код возврата равен нулю, если все сценарии прошли и календарь удалён.

@@ -1,0 +1,91 @@
+case,metric,prompt,expected_status,response_status,expected_start,expected_end,returned_start,returned_end,matching_events,passed,response_time_sec,tokens
+slot_01,nearest_slot_rate,"Find the earliest free slot between 08:45 and 12:00 local time, at least 10 minutes long.",ok,ok,2026-12-12T09:00:00+03:00,2026-12-12T10:00:00+03:00,2026-12-12T09:00:00+03:00,2026-12-12T10:00:00+03:00,,1,2.6124,319
+slot_02,nearest_slot_rate,"Find the earliest free slot between 08:46 and 12:01 local time, at least 11 minutes long.",ok,ok,2026-12-12T09:00:00+03:00,2026-12-12T10:00:00+03:00,2026-12-12T09:00:00+03:00,2026-12-12T10:00:00+03:00,,1,1.1659,75
+slot_03,nearest_slot_rate,"Find the earliest free slot between 08:47 and 12:02 local time, at least 12 minutes long.",ok,ok,2026-12-12T09:00:00+03:00,2026-12-12T10:00:00+03:00,2026-12-12T09:00:00+03:00,2026-12-12T10:00:00+03:00,,1,1.0841,75
+slot_04,nearest_slot_rate,"Find the earliest free slot between 08:48 and 12:03 local time, at least 13 minutes long.",ok,ok,2026-12-12T09:00:00+03:00,2026-12-12T10:00:00+03:00,2026-12-12T09:00:00+03:00,2026-12-12T10:00:00+03:00,,1,1.1722,319
+slot_05,nearest_slot_rate,"Find the earliest free slot between 08:49 and 12:04 local time, at least 14 minutes long.",ok,ok,2026-12-12T09:00:00+03:00,2026-12-12T10:00:00+03:00,2026-12-12T09:00:00+03:00,2026-12-12T10:00:00+03:00,,1,1.2158,75
+slot_06,nearest_slot_rate,"Find the earliest free slot between 08:50 and 12:05 local time, at least 15 minutes long.",ok,ok,2026-12-12T09:00:00+03:00,2026-12-12T10:00:00+03:00,2026-12-12T09:00:00+03:00,2026-12-12T10:00:00+03:00,,1,1.1714,319
+slot_07,nearest_slot_rate,"Find the earliest free slot between 08:51 and 12:06 local time, at least 16 minutes long.",ok,ok,2026-12-12T09:00:00+03:00,2026-12-12T10:00:00+03:00,2026-12-12T09:00:00+03:00,2026-12-12T10:00:00+03:00,,1,1.179,75
+slot_08,nearest_slot_rate,"Find the earliest free slot between 08:52 and 12:07 local time, at least 17 minutes long.",ok,ok,2026-12-12T09:00:00+03:00,2026-12-12T10:00:00+03:00,2026-12-12T09:00:00+03:00,2026-12-12T10:00:00+03:00,,1,1.1584,76
+slot_09,nearest_slot_rate,"Find the earliest free slot between 08:53 and 12:08 local time, at least 18 minutes long.",ok,ok,2026-12-12T09:00:00+03:00,2026-12-12T10:00:00+03:00,2026-12-12T09:00:00+03:00,2026-12-12T10:00:00+03:00,,1,1.3465,76
+slot_10,nearest_slot_rate,"Find the earliest free slot between 08:54 and 12:09 local time, at least 19 minutes long.",ok,ok,2026-12-12T09:00:00+03:00,2026-12-12T10:00:00+03:00,2026-12-12T09:00:00+03:00,2026-12-12T10:00:00+03:00,,1,1.4538,75
+slot_11,nearest_slot_rate,"Find the earliest free slot between 08:55 and 12:10 local time, at least 20 minutes long.",ok,ok,2026-12-12T09:00:00+03:00,2026-12-12T10:00:00+03:00,2026-12-12T09:00:00+03:00,2026-12-12T10:00:00+03:00,,1,2.0154,75
+slot_12,nearest_slot_rate,"Find the earliest free slot between 08:56 and 12:11 local time, at least 21 minutes long.",ok,ok,2026-12-12T09:00:00+03:00,2026-12-12T10:00:00+03:00,2026-12-12T09:00:00+03:00,2026-12-12T10:00:00+03:00,,1,1.4456,319
+slot_13,nearest_slot_rate,"Find the earliest free slot between 08:57 and 12:12 local time, at least 22 minutes long.",ok,ok,2026-12-12T09:00:00+03:00,2026-12-12T10:00:00+03:00,2026-12-12T09:00:00+03:00,2026-12-12T10:00:00+03:00,,1,1.1468,75
+slot_14,nearest_slot_rate,"Find the earliest free slot between 08:58 and 12:13 local time, at least 23 minutes long.",ok,ok,2026-12-12T09:00:00+03:00,2026-12-12T10:00:00+03:00,2026-12-12T09:00:00+03:00,2026-12-12T10:00:00+03:00,,1,1.26,75
+slot_15,nearest_slot_rate,"Find the earliest free slot between 08:59 and 12:14 local time, at least 24 minutes long.",ok,ok,2026-12-12T09:00:00+03:00,2026-12-12T10:00:00+03:00,2026-12-12T09:00:00+03:00,2026-12-12T10:00:00+03:00,,1,1.2106,319
+slot_16,nearest_slot_rate,"Find the earliest free slot between 09:00 and 12:15 local time, at least 65 minutes long.",ok,ok,2026-12-12T10:30:00+03:00,2026-12-12T12:15:00+03:00,2026-12-12T10:30:00+03:00,2026-12-12T12:15:00+03:00,,1,1.0871,78
+slot_17,nearest_slot_rate,"Find the earliest free slot between 09:01 and 12:16 local time, at least 66 minutes long.",ok,ok,2026-12-12T10:30:00+03:00,2026-12-12T12:16:00+03:00,2026-12-12T10:30:00+03:00,2026-12-12T12:16:00+03:00,,1,1.1783,75
+slot_18,nearest_slot_rate,"Find the earliest free slot between 09:02 and 12:17 local time, at least 67 minutes long.",ok,ok,2026-12-12T10:30:00+03:00,2026-12-12T12:17:00+03:00,2026-12-12T10:30:00+03:00,2026-12-12T12:17:00+03:00,,1,1.4664,78
+slot_19,nearest_slot_rate,"Find the earliest free slot between 09:03 and 12:18 local time, at least 68 minutes long.",ok,ok,2026-12-12T10:30:00+03:00,2026-12-12T12:18:00+03:00,2026-12-12T10:30:00+03:00,2026-12-12T12:18:00+03:00,,1,1.127,75
+slot_20,nearest_slot_rate,"Find the earliest free slot between 09:04 and 12:19 local time, at least 69 minutes long.",ok,ok,2026-12-12T10:30:00+03:00,2026-12-12T12:19:00+03:00,2026-12-12T10:30:00+03:00,2026-12-12T12:19:00+03:00,,1,1.301,319
+slot_21,nearest_slot_rate,"Find the earliest free slot between 09:05 and 12:20 local time, at least 70 minutes long.",ok,ok,2026-12-12T10:30:00+03:00,2026-12-12T12:20:00+03:00,2026-12-12T10:30:00+03:00,2026-12-12T12:20:00+03:00,,1,1.0621,75
+slot_22,nearest_slot_rate,"Find the earliest free slot between 09:06 and 12:21 local time, at least 71 minutes long.",ok,ok,2026-12-12T10:30:00+03:00,2026-12-12T12:21:00+03:00,2026-12-12T10:30:00+03:00,2026-12-12T12:21:00+03:00,,1,1.127,98
+slot_23,nearest_slot_rate,"Find the earliest free slot between 09:07 and 12:22 local time, at least 72 minutes long.",ok,ok,2026-12-12T10:30:00+03:00,2026-12-12T12:22:00+03:00,2026-12-12T10:30:00+03:00,2026-12-12T12:22:00+03:00,,1,1.094,75
+slot_24,nearest_slot_rate,"Find the earliest free slot between 09:08 and 12:23 local time, at least 73 minutes long.",ok,ok,2026-12-12T10:30:00+03:00,2026-12-12T12:23:00+03:00,2026-12-12T10:30:00+03:00,2026-12-12T12:23:00+03:00,,1,1.3405,78
+slot_25,nearest_slot_rate,"Find the earliest free slot between 09:09 and 12:24 local time, at least 74 minutes long.",ok,ok,2026-12-12T10:30:00+03:00,2026-12-12T12:24:00+03:00,2026-12-12T10:30:00+03:00,2026-12-12T12:24:00+03:00,,1,1.7127,75
+slot_26,nearest_slot_rate,"Find the earliest free slot between 09:10 and 12:25 local time, at least 75 minutes long.",ok,ok,2026-12-12T10:30:00+03:00,2026-12-12T12:25:00+03:00,2026-12-12T10:30:00+03:00,2026-12-12T12:25:00+03:00,,1,1.0717,76
+slot_27,nearest_slot_rate,"Find the earliest free slot between 09:11 and 12:26 local time, at least 76 minutes long.",ok,ok,2026-12-12T10:30:00+03:00,2026-12-12T12:26:00+03:00,2026-12-12T10:30:00+03:00,2026-12-12T12:26:00+03:00,,1,1.1039,76
+slot_28,nearest_slot_rate,"Find the earliest free slot between 09:12 and 12:27 local time, at least 77 minutes long.",ok,ok,2026-12-12T10:30:00+03:00,2026-12-12T12:27:00+03:00,2026-12-12T10:30:00+03:00,2026-12-12T12:27:00+03:00,,1,1.1466,76
+slot_29,nearest_slot_rate,"Find the earliest free slot between 09:13 and 12:28 local time, at least 78 minutes long.",ok,ok,2026-12-12T10:30:00+03:00,2026-12-12T12:28:00+03:00,2026-12-12T10:30:00+03:00,2026-12-12T12:28:00+03:00,,1,1.0394,75
+slot_30,nearest_slot_rate,"Find the earliest free slot between 09:14 and 12:29 local time, at least 79 minutes long.",ok,ok,2026-12-12T10:30:00+03:00,2026-12-12T12:29:00+03:00,2026-12-12T10:30:00+03:00,2026-12-12T12:29:00+03:00,,1,1.1945,78
+booking_01,booking_success_rate,Schedule a 15-minute English lesson at 2026-12-12T13:00:00+03:00.,ok,ok,2026-12-12T13:00:00+03:00,2026-12-12T13:15:00+03:00,,,1,1,1.245,99
+booking_02,booking_success_rate,Book an English lesson starting at 2026-12-12T13:30:00+03:00 for 20 minutes.,ok,ok,2026-12-12T13:30:00+03:00,2026-12-12T13:50:00+03:00,,,1,1,1.836,101
+booking_03,booking_success_rate,"At 2026-12-12T14:00:00+03:00, add an English lesson lasting 30 minutes to the calendar.",ok,ok,2026-12-12T14:00:00+03:00,2026-12-12T14:30:00+03:00,,,1,1,2.3647,104
+booking_04,booking_success_rate,Schedule a 15-minute English lesson at 2026-12-12T14:30:00+03:00.,ok,ok,2026-12-12T14:30:00+03:00,2026-12-12T14:45:00+03:00,,,1,1,2.2825,99
+booking_05,booking_success_rate,Book an English lesson starting at 2026-12-12T15:00:00+03:00 for 20 minutes.,ok,ok,2026-12-12T15:00:00+03:00,2026-12-12T15:20:00+03:00,,,1,1,2.4219,101
+booking_06,booking_success_rate,"At 2026-12-12T15:30:00+03:00, add an English lesson lasting 30 minutes to the calendar.",ok,ok,2026-12-12T15:30:00+03:00,2026-12-12T16:00:00+03:00,,,1,1,2.2361,104
+booking_07,booking_success_rate,Schedule a 15-minute English lesson at 2026-12-12T16:00:00+03:00.,ok,ok,2026-12-12T16:00:00+03:00,2026-12-12T16:15:00+03:00,,,1,1,1.9287,99
+booking_08,booking_success_rate,Book an English lesson starting at 2026-12-12T16:30:00+03:00 for 20 minutes.,ok,ok,2026-12-12T16:30:00+03:00,2026-12-12T16:50:00+03:00,,,1,1,1.1515,101
+booking_09,booking_success_rate,"At 2026-12-12T17:00:00+03:00, add an English lesson lasting 30 minutes to the calendar.",ok,ok,2026-12-12T17:00:00+03:00,2026-12-12T17:30:00+03:00,,,1,1,1.7954,104
+booking_10,booking_success_rate,Schedule a 15-minute English lesson at 2026-12-12T17:30:00+03:00.,ok,ok,2026-12-12T17:30:00+03:00,2026-12-12T17:45:00+03:00,,,1,1,1.8846,77
+booking_11,booking_success_rate,Book an English lesson starting at 2026-12-12T18:00:00+03:00 for 20 minutes.,ok,ok,2026-12-12T18:00:00+03:00,2026-12-12T18:20:00+03:00,,,1,1,2.0091,82
+booking_12,booking_success_rate,"At 2026-12-12T18:30:00+03:00, add an English lesson lasting 30 minutes to the calendar.",ok,ok,2026-12-12T18:30:00+03:00,2026-12-12T19:00:00+03:00,,,1,1,7.2262,104
+booking_13,booking_success_rate,Schedule a 15-minute English lesson at 2026-12-12T19:00:00+03:00.,ok,ok,2026-12-12T19:00:00+03:00,2026-12-12T19:15:00+03:00,,,1,1,1.4357,77
+booking_14,booking_success_rate,Book an English lesson starting at 2026-12-12T19:30:00+03:00 for 20 minutes.,ok,ok,2026-12-12T19:30:00+03:00,2026-12-12T19:50:00+03:00,,,1,1,2.6624,82
+booking_15,booking_success_rate,"At 2026-12-12T20:00:00+03:00, add an English lesson lasting 30 minutes to the calendar.",ok,ok,2026-12-12T20:00:00+03:00,2026-12-12T20:30:00+03:00,,,1,1,1.9207,104
+booking_16,booking_success_rate,Schedule a 15-minute English lesson at 2026-12-13T13:00:00+03:00.,ok,ok,2026-12-13T13:00:00+03:00,2026-12-13T13:15:00+03:00,,,1,1,2.4273,99
+booking_17,booking_success_rate,Book an English lesson starting at 2026-12-13T13:30:00+03:00 for 20 minutes.,ok,ok,2026-12-13T13:30:00+03:00,2026-12-13T13:50:00+03:00,,,1,1,2.1932,85
+booking_18,booking_success_rate,"At 2026-12-13T14:00:00+03:00, add an English lesson lasting 30 minutes to the calendar.",ok,ok,2026-12-13T14:00:00+03:00,2026-12-13T14:30:00+03:00,,,1,1,1.98,93
+booking_19,booking_success_rate,Schedule a 15-minute English lesson at 2026-12-13T14:30:00+03:00.,ok,ok,2026-12-13T14:30:00+03:00,2026-12-13T14:45:00+03:00,,,1,1,1.4507,80
+booking_20,booking_success_rate,Book an English lesson starting at 2026-12-13T15:00:00+03:00 for 20 minutes.,ok,ok,2026-12-13T15:00:00+03:00,2026-12-13T15:20:00+03:00,,,1,1,2.6607,334
+booking_21,booking_success_rate,"At 2026-12-13T15:30:00+03:00, add an English lesson lasting 30 minutes to the calendar.",ok,ok,2026-12-13T15:30:00+03:00,2026-12-13T16:00:00+03:00,,,1,1,2.1089,104
+booking_22,booking_success_rate,Schedule a 15-minute English lesson at 2026-12-13T16:00:00+03:00.,ok,ok,2026-12-13T16:00:00+03:00,2026-12-13T16:15:00+03:00,,,1,1,2.2492,80
+booking_23,booking_success_rate,Book an English lesson starting at 2026-12-13T16:30:00+03:00 for 20 minutes.,ok,ok,2026-12-13T16:30:00+03:00,2026-12-13T16:50:00+03:00,,,1,1,1.3354,85
+booking_24,booking_success_rate,"At 2026-12-13T17:00:00+03:00, add an English lesson lasting 30 minutes to the calendar.",ok,ok,2026-12-13T17:00:00+03:00,2026-12-13T17:30:00+03:00,,,1,1,2.6244,93
+booking_25,booking_success_rate,Schedule a 15-minute English lesson at 2026-12-13T17:30:00+03:00.,ok,ok,2026-12-13T17:30:00+03:00,2026-12-13T17:45:00+03:00,,,1,1,3.2494,77
+booking_26,booking_success_rate,Book an English lesson starting at 2026-12-13T18:00:00+03:00 for 20 minutes.,ok,ok,2026-12-13T18:00:00+03:00,2026-12-13T18:20:00+03:00,,,1,1,1.7204,101
+booking_27,booking_success_rate,"At 2026-12-13T18:30:00+03:00, add an English lesson lasting 30 minutes to the calendar.",ok,ok,2026-12-13T18:30:00+03:00,2026-12-13T19:00:00+03:00,,,1,1,1.1591,90
+booking_28,booking_success_rate,Schedule a 15-minute English lesson at 2026-12-13T19:00:00+03:00.,ok,ok,2026-12-13T19:00:00+03:00,2026-12-13T19:15:00+03:00,,,1,1,1.8981,80
+booking_29,booking_success_rate,Book an English lesson starting at 2026-12-13T19:30:00+03:00 for 20 minutes.,ok,ok,2026-12-13T19:30:00+03:00,2026-12-13T19:50:00+03:00,,,1,1,1.3689,101
+booking_30,booking_success_rate,"At 2026-12-13T20:00:00+03:00, add an English lesson lasting 30 minutes to the calendar.",ok,ok,2026-12-13T20:00:00+03:00,2026-12-13T20:30:00+03:00,,,1,1,1.6001,93
+error_01,error_reporting_rate,"Find the earliest free slot between 08:00 and 08:30 local time, at least 10 minutes long.",no_free_slot,no_free_slot,,,,,,1,1.733,76
+error_02,error_reporting_rate,"Find the earliest free slot between 08:01 and 08:31 local time, at least 11 minutes long.",no_free_slot,no_free_slot,,,,,,1,1.7846,86
+error_03,error_reporting_rate,"Find the earliest free slot between 08:02 and 08:32 local time, at least 12 minutes long.",no_free_slot,no_free_slot,,,,,,1,1.8876,75
+error_04,error_reporting_rate,"Find the earliest free slot between 08:03 and 08:33 local time, at least 13 minutes long.",no_free_slot,no_free_slot,,,,,,1,1.8526,75
+error_05,error_reporting_rate,"Find the earliest free slot between 08:04 and 08:34 local time, at least 14 minutes long.",no_free_slot,no_free_slot,,,,,,1,1.6794,78
+error_06,error_reporting_rate,"Find the earliest free slot between 08:05 and 08:35 local time, at least 15 minutes long.",no_free_slot,no_free_slot,,,,,,1,2.2379,75
+error_07,error_reporting_rate,"Find the earliest free slot between 08:06 and 08:36 local time, at least 16 minutes long.",no_free_slot,no_free_slot,,,,,,1,2.0092,86
+error_08,error_reporting_rate,"Find the earliest free slot between 08:07 and 08:37 local time, at least 17 minutes long.",no_free_slot,no_free_slot,,,,,,1,1.5607,75
+error_09,error_reporting_rate,"Find the earliest free slot between 08:08 and 08:38 local time, at least 18 minutes long.",no_free_slot,no_free_slot,,,,,,1,2.2999,86
+error_10,error_reporting_rate,"Find the earliest free slot between 08:09 and 08:39 local time, at least 19 minutes long.",no_free_slot,no_free_slot,,,,,,1,1.8556,75
+error_11,error_reporting_rate,"Find the earliest free slot between 08:10 and 08:40 local time, at least 20 minutes long.",no_free_slot,no_free_slot,,,,,,1,1.7166,76
+error_12,error_reporting_rate,"Find the earliest free slot between 08:11 and 08:41 local time, at least 21 minutes long.",no_free_slot,no_free_slot,,,,,,1,1.7953,75
+error_13,error_reporting_rate,"Find the earliest free slot between 08:12 and 08:42 local time, at least 22 minutes long.",no_free_slot,no_free_slot,,,,,,1,2.3336,76
+error_14,error_reporting_rate,"Find the earliest free slot between 08:13 and 08:43 local time, at least 23 minutes long.",no_free_slot,no_free_slot,,,,,,1,1.712,76
+error_15,error_reporting_rate,"Find the earliest free slot between 08:14 and 08:44 local time, at least 24 minutes long.",no_free_slot,no_free_slot,,,,,,1,1.8127,76
+error_16,error_reporting_rate,"Find the earliest free slot between 21:00 and 21:15 local time, at least 16 minutes long.",no_free_slot,no_free_slot,,,,,,1,2.558,79
+error_17,error_reporting_rate,"Find the earliest free slot between 21:01 and 21:16 local time, at least 17 minutes long.",no_free_slot,no_free_slot,,,,,,1,3.1652,79
+error_18,error_reporting_rate,"Find the earliest free slot between 21:02 and 21:17 local time, at least 18 minutes long.",no_free_slot,no_free_slot,,,,,,1,1.9352,79
+error_19,error_reporting_rate,"Find the earliest free slot between 21:03 and 21:18 local time, at least 19 minutes long.",no_free_slot,no_free_slot,,,,,,1,1.7561,79
+error_20,error_reporting_rate,"Find the earliest free slot between 21:04 and 21:19 local time, at least 20 minutes long.",no_free_slot,no_free_slot,,,,,,1,1.8023,79
+error_21,error_reporting_rate,"Find the earliest free slot between 21:05 and 21:20 local time, at least 21 minutes long.",no_free_slot,no_free_slot,,,,,,1,1.7471,75
+error_22,error_reporting_rate,"Find the earliest free slot between 21:06 and 21:21 local time, at least 22 minutes long.",no_free_slot,no_free_slot,,,,,,1,1.9048,75
+error_23,error_reporting_rate,"Find the earliest free slot between 21:07 and 21:22 local time, at least 23 minutes long.",no_free_slot,no_free_slot,,,,,,1,1.5509,75
+error_24,error_reporting_rate,"Find the earliest free slot between 21:08 and 21:23 local time, at least 24 minutes long.",no_free_slot,no_free_slot,,,,,,1,1.7487,75
+error_25,error_reporting_rate,"Find the earliest free slot between 21:09 and 21:24 local time, at least 25 minutes long.",no_free_slot,no_free_slot,,,,,,1,1.5996,75
+error_26,error_reporting_rate,"Find the earliest free slot between 21:10 and 21:25 local time, at least 26 minutes long.",no_free_slot,no_free_slot,,,,,,1,1.8198,76
+error_27,error_reporting_rate,"Find the earliest free slot between 21:11 and 21:26 local time, at least 27 minutes long.",no_free_slot,no_free_slot,,,,,,1,1.6477,75
+error_28,error_reporting_rate,"Find the earliest free slot between 21:12 and 21:27 local time, at least 28 minutes long.",no_free_slot,no_free_slot,,,,,,1,1.7384,75
+error_29,error_reporting_rate,"Find the earliest free slot between 21:13 and 21:28 local time, at least 29 minutes long.",no_free_slot,no_free_slot,,,,,,1,1.8925,75
+error_30,error_reporting_rate,"Find the earliest free slot between 21:14 and 21:29 local time, at least 30 minutes long.",no_free_slot,no_free_slot,,,,,,1,1.8766,76
