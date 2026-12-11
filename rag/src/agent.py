@@ -66,13 +66,14 @@ class RAGAgent:
         chunk_char_limit: int = 2500,
         *,
         embeddings: LocalEmbeddings | None = None,
+        index_path: Path | None = None,
         min_similarity: float = 0.22,
     ) -> None:
         self.store = store
         self.llm: ChatModel = llm_client or GigaChatClient()
         self.chunk_char_limit = max(500, int(chunk_char_limit))
         self.guard = DirectoryGuard()
-        self.index = SentenceIndex(embeddings if embeddings is not None else LocalEmbeddings())
+        self.index = SentenceIndex(embeddings if embeddings is not None else LocalEmbeddings(), index_path)
         self.min_similarity = min_similarity
         self._directories: tuple[Path, ...] = ()
         self.directories = directories

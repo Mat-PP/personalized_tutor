@@ -1,4 +1,6 @@
 .env
+/.venv/
+/.local-model/
 /app/.pkm_paths*
 __pycache__/
 *.sqlite

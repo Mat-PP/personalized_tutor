@@ -52,7 +52,9 @@ def test_list_topics_and_find_sentence(tmp_path):
     assert "указателями" in match.text
     assert match.source_path.endswith("coding.md")
     assert agent.find_sentence("разработка ПО") == match
-    assert len(embeddings.calls) == 3  # Один пакет документов, два запроса.
+    texts = [text for batch in embeddings.calls for text in batch]
+    assert len(texts) == 4  # Два предложения индексируются один раз, затем идут два запроса.
+    assert sum("Query:" in text for text in texts) == 2
     (notes / "coding.md").unlink()
     assert agent.find_sentence("разработка ПО") is None
 
