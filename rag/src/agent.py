@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import logging
+import random
 import re
 from collections.abc import Iterable
 from pathlib import Path
@@ -66,13 +67,14 @@ class RAGAgent:
         chunk_char_limit: int = 2500,
         *,
         embeddings: LocalEmbeddings | None = None,
+        index_path: Path | None = None,
         min_similarity: float = 0.22,
     ) -> None:
         self.store = store
         self.llm: ChatModel = llm_client or GigaChatClient()
         self.chunk_char_limit = max(500, int(chunk_char_limit))
         self.guard = DirectoryGuard()
-        self.index = SentenceIndex(embeddings if embeddings is not None else LocalEmbeddings())
+        self.index = SentenceIndex(embeddings if embeddings is not None else LocalEmbeddings(), index_path)
         self.min_similarity = min_similarity
         self._directories: tuple[Path, ...] = ()
         self.directories = directories
@@ -116,28 +118,24 @@ class RAGAgent:
         return {"status": "not_found"}
 
     def list_topics(self, limit: int = 5) -> tuple[str, ...]:
-        """Возвращает до limit уникальных тем на русском языке."""
+        """Возвращает до limit случайных уникальных тем на русском языке."""
         if limit < 1:
             raise ValueError("limit must be at least one")
         try:
-            topics: list[str] = []
+            topics: set[str] = set()
             for doc_path in self.guard.collect_documents():
                 raw = doc_path.read_text(encoding="utf-8", errors="ignore")
                 headings = re.findall(r"^#+\s+([^\n]+?)(?:\s+—|\s*$)", raw, flags=re.MULTILINE)
                 if headings:
                     for heading in headings:
                         clean = heading.strip()
-                        if clean and clean not in topics:
-                            topics.append(clean)
-                            if len(topics) >= limit:
-                                return tuple(topics)
+                        if clean:
+                            topics.add(clean)
                 else:
                     stem = doc_path.stem.replace("_", " ").replace("-", " ").strip()
-                    if stem and stem not in topics:
-                        topics.append(stem)
-                        if len(topics) >= limit:
-                            return tuple(topics)
-            return tuple(topics[:limit])
+                    if stem:
+                        topics.add(stem)
+            return tuple(random.sample(sorted(topics), min(limit, len(topics))))
         except Exception as err:
             raise RagError(f"Не удалось получить список тем: {err}") from err
 
@@ -168,10 +166,11 @@ class RAGAgent:
             raise RagError(f"Не удалось выполнить локальный семантический поиск: {err}") from err
 
     def find_sentence(self, topic: str) -> SentenceMatch | None:
-        hits = self.search_sentences(topic)
-        if hits and hits[0].score >= self.min_similarity:
-            return hits[0].match
-        return None
+        candidates = [
+            hit.match for hit in self.search_sentences(topic)[:10]
+            if hit.score >= self.min_similarity
+        ]
+        return random.choice(candidates) if candidates else None
 
     def _iter_text_chunks(self) -> Iterable[str]:
         """Читает все разрешённые файлы ПКМ и режет текст на чанки для LLM."""

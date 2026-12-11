@@ -4,6 +4,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 PKM_PATHS_FILE = Path(__file__).resolve().with_name(".pkm_paths")
+RAG_INDEX_PATH = Path(__file__).resolve().parents[1] / "database" / "rag_index.sqlite"
 
 
 def load_pkm_paths() -> str:

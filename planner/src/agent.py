@@ -124,6 +124,32 @@ class PlannerAgent:
 
         return refined
 
+    @staticmethod
+    def _parse_tutor_request(message: str) -> dict[str, Any] | None:
+        slot = re.fullmatch(
+            r"Find a free slot between (\d{2}:\d{2}) and (\d{2}:\d{2}) for at least (\d+) minutes\.",
+            message,
+        )
+        if slot:
+            return {
+                "command": "find_free_slot",
+                "window_start": slot[1],
+                "window_end": slot[2],
+                "min_duration_minutes": slot[3],
+            }
+
+        booking = re.fullmatch(
+            r"Schedule an English lesson at (\d{4}-\d{2}-\d{2}T\S+) for (\d+) minutes\.",
+            message,
+        )
+        if booking:
+            return {
+                "command": "schedule_lesson",
+                "start_iso": booking[1],
+                "duration_minutes": booking[2],
+            }
+        return None
+
     def request(self, message: str, reference_now: datetime | None = None) -> str:
         """Single contract entry point called by Tutor."""
         if not isinstance(message, str) or not message.strip():
@@ -138,8 +164,10 @@ class PlannerAgent:
         now = self.backend.normalize_dt(reference_now) if reference_now is not None else datetime.now(self.tz)
 
         try:
-            raw_plan = self._plan_with_llm(message.strip(), now)
-            plan = self._refine_plan(message.strip(), raw_plan)
+            message = message.strip()
+            plan = self._parse_tutor_request(message)
+            if plan is None:
+                plan = self._refine_plan(message, self._plan_with_llm(message, now))
         except Exception as err:
             return self._json_error("error", f"Failed to parse Planner command: {err}")
 
