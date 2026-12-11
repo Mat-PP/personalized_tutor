@@ -9,12 +9,12 @@
 ## Локальный запуск
 
 1. Настройте `GIGACHAT_AUTH_KEY` в `.env` в корне проекта. Для календаря укажите там же `YANDEX_USER` и `YANDEX_APP_PASSWORD`. [Настройка GigaChat](tutor/README.md#запуск) · [Настройка Яндекс Календаря](planner/README.md#настройка-доступа-к-яндекс-календарю-env)
-2. Запустите [локальную модель эмбеддингов](rag/README.md#локальная-модель-на-cpu) для поиска предложений из заметок.
+2. Установите [llama-server](rag/README.md#локальная-модель-на-cpu) для поиска предложений из заметок. Приложение скачает веса при первом поиске.
 3. Из корня проекта выполните команды ниже. Откройте [приложение](http://127.0.0.1:8501) и укажите в боковой панели абсолютные пути к своим папкам ПКМ, по одному на строку.
 
 ```bash
 python -m venv .venv
-.venv/bin/python -m pip install -r tutor/requirements.txt
+.venv/bin/python -m pip install -r requirements.txt
 .venv/bin/python -m streamlit run app/main.py --server.address 127.0.0.1
 ```
 

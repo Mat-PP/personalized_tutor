@@ -10,11 +10,13 @@ import sqlite3
 from contextlib import closing, nullcontext
 from dataclasses import dataclass
 from pathlib import Path
+from urllib.error import HTTPError, URLError
 from urllib.request import ProxyHandler, Request, build_opener
 
 from dotenv import dotenv_values
 
 from contracts.rag import SentenceMatch
+from rag.src.local_model import start_local_model
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -27,13 +29,23 @@ class LocalEmbeddings:
         if port is None:
             configured_port = os.getenv("RAG_EMBEDDINGS_PORT") or dotenv_values(ROOT / ".env").get("RAG_EMBEDDINGS_PORT")
             port = int(configured_port or "18081")
+        self.port = port
         self.url = f"http://127.0.0.1:{port}/v1/embeddings"
         self.opener = build_opener(ProxyHandler({}))
 
     def embed(self, texts: list[str]) -> list[tuple[float, ...]]:
         body = json.dumps({"model": "giga-480m-q8", "input": texts}).encode()
         request = Request(self.url, body, {"Content-Type": "application/json"})
-        with self.opener.open(request, timeout=60) as response:
+        try:
+            response = self.opener.open(request, timeout=60)
+        except URLError as error:
+            if isinstance(error, HTTPError) and error.code == 503:
+                error.close()
+            elif not isinstance(error.reason, ConnectionRefusedError):
+                raise
+            start_local_model(self.opener, self.port)
+            response = self.opener.open(request, timeout=60)
+        with response:
             rows = sorted(json.load(response)["data"], key=lambda row: row["index"])
         if [row["index"] for row in rows] != list(range(len(texts))):
             raise ValueError("Локальная модель вернула неверные индексы эмбеддингов.")

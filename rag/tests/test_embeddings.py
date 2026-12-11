@@ -1,9 +1,12 @@
 import io
 import json
+import hashlib
+from urllib.error import URLError
 
 import pytest
 
 from rag.src.embeddings import LocalEmbeddings, SentenceIndex
+from rag.src import local_model
 
 
 @pytest.mark.parametrize("invalid", [[], [0.0] * 1024, [float("nan")] * 1024])
@@ -33,6 +36,38 @@ def test_return_vectors_in_input_order(monkeypatch):
     vectors = client.embed(["первый", "второй"])
 
     assert [vector[:2] for vector in vectors] == [(1.0, 0.0), (0.0, 1.0)]
+
+
+def test_embedding_request_starts_local_model_if_needed(monkeypatch):
+    client = LocalEmbeddings(port=18082)
+    started = []
+    result = {"data": [{"index": 0, "embedding": [1.0] * 1024}]}
+
+    def open_response(request, timeout):
+        if not started:
+            raise URLError(ConnectionRefusedError())
+        return io.BytesIO(json.dumps(result).encode())
+
+    monkeypatch.setattr(client.opener, "open", open_response)
+    monkeypatch.setattr("rag.src.embeddings.start_local_model", lambda opener, port: started.append(port))
+    assert len(client.embed(["заметка"])) == 1
+    assert started == [18082]
+
+
+def test_download_rejects_invalid_file_and_reuses_valid_file(tmp_path, monkeypatch):
+    path = tmp_path / "model.gguf"
+    model = b"test GGUF"
+    responses = iter([model[:3], model])
+    monkeypatch.setattr(local_model, "MODEL_SHA256", hashlib.sha256(model).hexdigest())
+    monkeypatch.setattr(local_model, "urlopen", lambda url, timeout: io.BytesIO(next(responses)))
+
+    with pytest.raises(ValueError, match="Контрольная сумма"):
+        local_model.download_weights(path)
+    assert list(tmp_path.iterdir()) == []
+
+    local_model.download_weights(path)
+    local_model.download_weights(path)
+    assert path.read_bytes() == model
 
 
 def test_persistent_index_updates_only_changed_notes(tmp_path, monkeypatch):
